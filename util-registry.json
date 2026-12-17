@@ -49,6 +49,13 @@
         "icon": "calculate"
     },
     {
+        "id": "conjugacao-practice",
+        "name": "Conjugação Practice",
+        "group": "Knowledge",
+        "description": "Drill Portuguese verb conjugation across tenses and persons with a timed game and accuracy heatmap",
+        "icon": "translate"
+    },
+    {
         "id": "salary-converter",
         "name": "Salary Converter",
         "group": "Finance",

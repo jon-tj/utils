@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Conjugação Practice</title>
+        <link href="../shared/theme.css" rel="stylesheet" />
+        <link href="styles.css" rel="stylesheet" />
+        <link rel="icon" href="../shared/favicon.png" />
+    </head>
+    <body>
+        <main>
+            <h3>Conjugação Practice</h3>
+            <hr />
+            <div class="layout">
+                <section class="card game">
+                    <div class="settings">
+                        <label>
+                            Tense
+                            <select id="tense">
+                                <option value="all">All tenses</option>
+                            </select>
+                        </label>
+                        <label>
+                            Time limit
+                            <select id="limit">
+                                <option value="3">3 s</option>
+                                <option value="5">5 s</option>
+                                <option value="10">10 s</option>
+                                <option value="20">20 s</option>
+                            </select>
+                        </label>
+                        <label>
+                            Input
+                            <select id="input-mode">
+                                <option value="typing">Text input</option>
+                                <option value="choice">Multiple choice</option>
+                            </select>
+                        </label>
+                        <button id="btn-start" class="primary">Start</button>
+                    </div>
+
+                    <div class="timer"><div class="timer-fill"></div></div>
+
+                    <div class="cross">
+                        <button class="option" data-index="0" style="grid-area: up">
+                            <span class="option-value"></span><kbd>↑ W</kbd>
+                        </button>
+                        <button class="option" data-index="1" style="grid-area: left">
+                            <span class="option-value"></span><kbd>← A</kbd>
+                        </button>
+                        <div class="prompt" id="prompt">Press Space to start</div>
+                        <button class="option" data-index="2" style="grid-area: right">
+                            <span class="option-value"></span><kbd>→ D</kbd>
+                        </button>
+                        <button class="option" data-index="3" style="grid-area: down">
+                            <span class="option-value"></span><kbd>↓ S</kbd>
+                        </button>
+                        <form id="typed-form" class="typed-form" style="grid-area: typed">
+                            <input
+                                id="typed-input"
+                                type="text"
+                                lang="pt-BR"
+                                autocomplete="off"
+                                autocapitalize="off"
+                                autocorrect="off"
+                                spellcheck="false"
+                                placeholder="Type answer, press Enter"
+                                aria-label="Answer"
+                                disabled
+                            />
+                        </form>
+                    </div>
+
+                    <p class="feedback" id="feedback">&nbsp;</p>
+                    <div class="session">
+                        <span class="hearts" data-slot="hearts" aria-label="Lives"></span>
+                        <span>Score <strong data-slot="score">0</strong></span>
+                        <span>Streak <strong data-slot="streak">0</strong></span>
+                        <span>High score <strong data-slot="high-score">0</strong></span>
+                    </div>
+                    <p class="muted hint">
+                        Multiple choice: arrow keys or WASD · Text input: type and press Enter · Space starts · Esc stops.
+                        Accents count (ã, é, ô), but c is accepted for ç.
+                    </p>
+                </section>
+
+                <section class="card results">
+                    <div class="results-header">
+                        <h4>Accuracy</h4>
+                    </div>
+
+                    <div class="tiles">
+                        <div class="tile">
+                            <span class="tile-value" data-slot="accuracy">–</span>
+                            <span class="tile-label">overall accuracy</span>
+                        </div>
+                        <div class="tile">
+                            <span class="tile-value" data-slot="attempts">0</span>
+                            <span class="tile-label">attempts</span>
+                        </div>
+                        <div class="tile">
+                            <span class="tile-value" data-slot="coverage">0%</span>
+                            <span class="tile-label">forms tried</span>
+                        </div>
+                        <div class="tile">
+                            <span class="tile-value" data-slot="avg-time">–</span>
+                            <span class="tile-label">avg recall time</span>
+                        </div>
+                    </div>
+
+                    <div class="heatmap-wrap">
+                        <canvas id="heatmap"></canvas>
+                        <div class="tooltip" id="tooltip" hidden></div>
+                    </div>
+                    <div class="legend">
+                        <span class="swatch untried"></span> not tried
+                        <span class="legend-gap"></span>
+                        0%
+                        <span class="gradient"></span>
+                        100%
+                    </div>
+                    <p class="muted caption">
+                        Each tense has four cells: eu, você, nós, eles. S marks the subjunctive. Hover a cell to see the form.
+                    </p>
+
+                    <h4>Top 5 error rates</h4>
+                    <ol id="worst-list" class="worst-list"></ol>
+
+                    <button id="btn-reset" class="transparent reset">Reset statistics</button>
+                </section>
+            </div>
+        </main>
+    </body>
+    <script type="module" src="scripts/main.js"></script>
+</html>
