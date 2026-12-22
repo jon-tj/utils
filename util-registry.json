@@ -61,5 +61,12 @@
         "group": "Finance",
         "description": "Convert between yearly, monthly and hourly salary, before and after tax",
         "icon": "payments"
+    },
+    {
+        "id": "ambience-machine",
+        "name": "Ambience Machine",
+        "group": "Health",
+        "description": "Mix background sounds like rain, birds, lofi and brown noise",
+        "icon": "graphic_eq"
     }
 ]

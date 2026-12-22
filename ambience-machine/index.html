@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Ambience Machine</title>
+        <link href="../shared/theme.css" rel="stylesheet" />
+        <link href="styles.css" rel="stylesheet" />
+        <link rel="icon" href="../shared/favicon.png" />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap"
+        />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block"
+        />
+    </head>
+    <body>
+        <main>
+            <h3>Ambience Machine</h3>
+            <hr />
+            <div class="card">
+                <div class="controls">
+                    <h4>Presets</h4>
+                    <label for="rotate">Rotate</label>
+                    <select id="rotate">
+                        <option value="0">Don&rsquo;t rotate</option>
+                        <option value="10">Every 10 min</option>
+                        <option value="30">Every 30 min</option>
+                        <option value="60">Every 1 hr</option>
+                    </select>
+                </div>
+                <div id="presets"></div>
+                <div class="controls">
+                    <button type="button" class="icon-button" id="btn-add" title="Add preset" aria-label="Add preset">
+                        <span class="material-symbols-outlined" aria-hidden="true">add</span>
+                    </button>
+                    <span class="muted" id="next-preset"></span>
+                </div>
+            </div>
+            <div class="card">
+                <div class="controls">
+                    <button type="button" class="icon-button" id="btn-play" title="Play" aria-label="Play">
+                        <span class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
+                    </button>
+                    <label for="master">Master</label>
+                    <input type="range" id="master" min="0" max="100" />
+                </div>
+                <hr />
+                <div id="sounds" class="sounds"></div>
+                <hr />
+                <p class="muted hint">
+                    Global: these keep playing when the preset changes.
+                </p>
+                <div id="global-sounds" class="sounds"></div>
+            </div>
+            <details class="muted">
+                <summary>Sound credits</summary>
+                <ul>
+                    <li>
+                        Nature sounds:
+                        <a href="https://github.com/remvze/moodist">Moodist</a>
+                        (Pixabay Content License / CC0)
+                    </li>
+                    <li>
+                        Lofi:
+                        <a href="https://commons.wikimedia.org/wiki/File:Lo-fi_by_PetroVenus.mp3">Lo-fi</a>
+                        by PetroVenus
+                        (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>)
+                        and
+                        <a href="https://commons.wikimedia.org/wiki/File:Kuromaru_ft_.hereafter_-_%E2%80%99laxin_(Lo_Fi_Background_Music).ogg">&rsquo;laxin</a>
+                        by Kuromaru ft. .hereafter
+                        (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>)
+                    </li>
+                    <li>
+                        Piano: Satie&rsquo;s
+                        <a href="https://commons.wikimedia.org/wiki/File:Gymnopedie_No._1_(ISRC_USUAN1100787).mp3">Gymnop&eacute;dies 1&ndash;3</a>,
+                        performed by Kevin MacLeod (incompetech.com)
+                        (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>)
+                    </li>
+                    <li>White noise, brown noise and theta waves are generated in your browser</li>
+                </ul>
+            </details>
+        </main>
+        <script type="module" src="scripts/main.js"></script>
+    </body>
+</html>
