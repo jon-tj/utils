@@ -21,23 +21,69 @@
             <h3>Ambience Machine</h3>
             <hr />
             <div class="card">
-                <div class="controls">
-                    <h4>Presets</h4>
-                    <label for="rotate">Rotate</label>
-                    <select id="rotate">
-                        <option value="0">Don&rsquo;t rotate</option>
-                        <option value="10">Every 10 min</option>
-                        <option value="30">Every 30 min</option>
-                        <option value="60">Every 1 hr</option>
-                    </select>
-                </div>
-                <div id="presets"></div>
-                <div class="controls">
-                    <button type="button" class="icon-button" id="btn-add" title="Add preset" aria-label="Add preset">
-                        <span class="material-symbols-outlined" aria-hidden="true">add</span>
-                    </button>
-                    <span class="muted" id="next-preset"></span>
-                </div>
+                <details class="panel" id="pomodoro" open>
+                    <summary>
+                        <h4>Pomodoro</h4>
+                        <button type="button" class="icon-button" id="btn-pomodoro" title="Start" aria-label="Start">
+                            <span class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
+                        </button>
+                        <span class="muted panel-status" id="pomodoro-status"></span>
+                    </summary>
+                    <div class="controls">
+                        <button type="button" class="icon-button" id="btn-pomodoro-reset" title="Reset" aria-label="Reset">
+                            <span class="material-symbols-outlined" aria-hidden="true">restart_alt</span>
+                        </button>
+                        <label>
+                            Focus
+                            <select id="pomodoro-focus">
+                                <option value="15">15 min</option>
+                                <option value="25" selected>25 min</option>
+                                <option value="30">30 min</option>
+                                <option value="60">1 hr</option>
+                            </select>
+                        </label>
+                        <label>
+                            Break
+                            <select id="pomodoro-break">
+                                <option value="1">1 min</option>
+                                <option value="3">3 min</option>
+                                <option value="5" selected>5 min</option>
+                                <option value="10">10 min</option>
+                            </select>
+                        </label>
+                        <label>
+                            Sound
+                            <select id="pomodoro-gong"></select>
+                        </label>
+                        <label>
+                            <input type="checkbox" id="pomodoro-quiet" checked />
+                            Pause ambience during breaks
+                        </label>
+                    </div>
+                </details>
+            </div>
+            <div class="card">
+                <details class="panel" id="presets-panel" open>
+                    <summary>
+                        <h4>Presets</h4>
+                        <button type="button" class="icon-button" id="btn-add" title="Add preset" aria-label="Add preset">
+                            <span class="material-symbols-outlined" aria-hidden="true">add</span>
+                        </button>
+                        <span class="muted panel-status" id="next-preset"></span>
+                    </summary>
+                    <div class="controls">
+                        <label>
+                            Rotate
+                            <select id="rotate">
+                                <option value="0">Don&rsquo;t rotate</option>
+                                <option value="10">Every 10 min</option>
+                                <option value="30">Every 30 min</option>
+                                <option value="60">Every 1 hr</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div id="presets"></div>
+                </details>
             </div>
             <div class="card">
                 <div class="controls">
@@ -64,6 +110,10 @@
                         (Pixabay Content License / CC0)
                     </li>
                     <li>
+                        Gongs:
+                        <a href="https://www.myinstants.com/en/search/?name=gong">MyInstants</a>
+                    </li>
+                    <li>
                         Lofi:
                         <a href="https://commons.wikimedia.org/wiki/File:Lo-fi_by_PetroVenus.mp3">Lo-fi</a>
                         by PetroVenus
@@ -79,10 +129,12 @@
                         performed by Kevin MacLeod (incompetech.com)
                         (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>)
                     </li>
-                    <li>White noise, brown noise and theta waves are generated in your browser</li>
+                    <li>White noise, brown noise, theta waves, bell and chime are generated in your browser</li>
                 </ul>
             </details>
         </main>
+        <script type="module" src="scripts/panels.js"></script>
         <script type="module" src="scripts/main.js"></script>
+        <script type="module" src="scripts/pomodoro.js"></script>
     </body>
 </html>

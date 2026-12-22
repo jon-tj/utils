@@ -82,6 +82,14 @@ hr {
     }
 }
 
+input[type="checkbox"] {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+}
+
 input[type="range"] {
     flex: 1;
     width: 100%;
@@ -123,19 +131,58 @@ input[type="range"]::-moz-range-thumb {
     background-color: var(--color-primary);
 }
 
-.material-symbols-outlined {
-    font-size: 1.25rem;
+/* Collapsible section: title and button on the left, status on the right. */
+.panel summary {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
 }
 
-.controls h4 {
+.panel summary::-webkit-details-marker {
+    display: none;
+}
+
+.panel summary::before {
+    content: 'chevron_right';
+    font-family: 'Material Symbols Outlined';
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.panel[open] summary::before {
+    transform: rotate(90deg);
+}
+
+.panel h4 {
     margin: 0;
-    flex: 1;
+}
+
+.panel-status {
+    margin-left: auto;
+}
+
+.panel .controls {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.panel .controls label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.material-symbols-outlined {
+    font-size: 1.25rem;
 }
 
 #presets {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
+    margin-top: 1rem;
 }
 
 .preset .handle {
@@ -183,10 +230,6 @@ input[type="range"]::-moz-range-thumb {
     background-color: var(--color-primary);
     border-color: var(--color-primary);
     color: var(--color-text-inversed);
-}
-
-#next-preset {
-    margin-left: auto;
 }
 
 .sounds {

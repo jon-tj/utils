@@ -1,3 +1,4 @@
+import { formatRemaining } from './format.js';
 import { SOUNDS } from './sounds.js';
 import { loadState, saveState, newPresetName } from './presets.js';
 
@@ -20,6 +21,8 @@ let draggedIndex = null; // preset being dragged, if any
 let playedMs = 0; // how long the current preset has played, for rotation
 let ctx = null;
 let masterGain = null;
+let fadeGain = null; // 1 normally; ramped by fadeOutAmbience and fadeInAmbience
+let fadeOutTimer = 0; // pending pause at the end of a fade out
 
 /** Squared so the slider feels even to the ear. */
 const toGain = (percent) => (percent / 100) ** 2;
@@ -37,7 +40,8 @@ function ensureContext() {
     masterGain = ctx.createGain();
     masterGain.gain.value = toGain(state.master);
     // Keeps many loud layers from clipping.
-    masterGain.connect(ctx.createDynamicsCompressor()).connect(ctx.destination);
+    fadeGain = ctx.createGain();
+    masterGain.connect(ctx.createDynamicsCompressor()).connect(fadeGain).connect(ctx.destination);
 }
 
 function getLayer(sound) {
@@ -74,7 +78,15 @@ function applySound(sound, fadeSeconds) {
     else entry.pauseTimer = setTimeout(() => entry.layer.pause(), fadeSeconds * 1500); // once faded out
 }
 
+function cancelFade() {
+    clearTimeout(fadeOutTimer);
+    fadeOutTimer = 0;
+    fadeGain?.gain.cancelScheduledValues(ctx.currentTime);
+    fadeGain?.gain.setValueAtTime(1, ctx.currentTime);
+}
+
 function setPlaying(value) {
+    cancelFade();
     playing = value;
     if (playing) {
         ensureContext();
@@ -86,6 +98,35 @@ function setPlaying(value) {
     playButton.setAttribute('aria-label', label);
     playButton.title = label;
     playButton.querySelector('.material-symbols-outlined').textContent = playing ? 'pause' : 'play_arrow';
+}
+
+function playOrPauseAll(value) {
+    setPlaying(value);
+    SOUNDS.forEach((sound) => applySound(sound, SLIDER_FADE_SECONDS));
+}
+
+function rampFade(from, to, seconds) {
+    fadeGain.gain.cancelScheduledValues(ctx.currentTime);
+    fadeGain.gain.setValueAtTime(from, ctx.currentTime);
+    fadeGain.gain.linearRampToValueAtTime(to, ctx.currentTime + seconds);
+}
+
+export const isAmbiencePlaying = () => playing;
+
+/** Fade everything out, then pause. */
+export function fadeOutAmbience(seconds) {
+    if (!playing) return;
+    clearTimeout(fadeOutTimer);
+    rampFade(fadeGain.gain.value, 0, seconds);
+    fadeOutTimer = setTimeout(() => playOrPauseAll(false), seconds * 1000);
+}
+
+/** Start playing and fade in, or reverse a fade out that is still under way. */
+export function fadeInAmbience(seconds) {
+    if (playing && !fadeOutTimer) return;
+    const from = playing ? fadeGain.gain.value : 0;
+    playOrPauseAll(true);
+    rampFade(from, 1, seconds);
 }
 
 // --- Sound sliders ---
@@ -118,8 +159,7 @@ function createSoundRow(sound) {
         volumesFor(sound)[sound.id] = volume;
         saveState(state);
         if (volume > 0 && !playing) {
-            setPlaying(true);
-            SOUNDS.forEach((s) => applySound(s, SLIDER_FADE_SECONDS));
+            playOrPauseAll(true);
         } else {
             if (playing) ctx.resume();
             applySound(sound, SLIDER_FADE_SECONDS);
@@ -255,11 +295,6 @@ function renderPresets() {
 // --- Rotation ---
 
 const nextIndex = () => (state.current + 1) % state.presets.length;
-function formatRemaining(seconds) {
-    const [count, unit] = seconds < 60 ? [seconds, 'second'] : [Math.ceil(seconds / 60), 'minute'];
-    return `${count} ${unit}${count === 1 ? '' : 's'}`;
-}
-
 const isRotating = () => state.rotateMinutes > 0 && state.presets.length > 1;
 
 function renderRotation() {
@@ -301,14 +336,12 @@ rotateSelect.addEventListener('change', () => {
     renderRotation();
 });
 
-playButton.addEventListener('click', () => {
-    setPlaying(!playing);
-    SOUNDS.forEach((sound) => applySound(sound, SLIDER_FADE_SECONDS));
-});
+playButton.addEventListener('click', () => playOrPauseAll(!playing));
 
 document.getElementById('btn-add').addEventListener('click', () => {
     state.presets.push({ name: newPresetName(state.presets), volumes: {} });
     selectPreset(state.presets.length - 1);
+    document.getElementById('presets-panel').open = true; // show the new preset
 });
 
 setSlider(masterInput, state.master);
